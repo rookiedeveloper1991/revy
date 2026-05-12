@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
     color: { dark: '#000000', light: '#FFFFFF' },
   })
 
-  return new NextResponse(buffer, {
+  return new NextResponse(new Uint8Array(buffer), {
     headers: {
       'Content-Type': 'image/png',
       'Content-Disposition': 'attachment; filename="revy-qr.png"',
