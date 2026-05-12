@@ -14,6 +14,7 @@ export const BUSINESS_TYPES = [
   { value: 'fitness', label: 'Gym / Fitness' },
   { value: 'hotel', label: 'Hotel / Accommodation' },
   { value: 'retail', label: 'Retail / Shop' },
+  { value: 'pub_brewery', label: 'Pub / Bar / Brewery' },
   { value: 'other', label: 'Other' },
 ]
 
@@ -92,6 +93,11 @@ export const BUSINESS_KEYWORDS: Record<string, string[]> = {
     'helpful staff', 'great selection', 'fair prices', 'easy returns',
     'knowledgeable team', 'organized store', 'quality products', 'fast checkout',
     'great deals', 'excellent service',
+  ],
+  pub_brewery: [
+    'great craft beers', 'lively atmosphere', 'cracking live music', 'friendly bartenders',
+    'delicious pub food', 'great vibe', 'impressive tap selection', 'perfect pint',
+    'fun crowd', 'felt right at home',
   ],
   other: [
     'great service', 'professional team', 'fair pricing', 'friendly staff',

@@ -363,7 +363,8 @@ export default function LandingPage() {
             {[
               'Restaurant','Café','Hair Salon','Barbershop','Spa & Massage',
               'Dental Clinic','Medical Practice','Auto Repair','HVAC','Plumbing',
-              'Cleaning Service','Landscaping','Fitness Studio','Hotel','Retail Store','Other',
+              'Cleaning Service','Landscaping','Fitness Studio','Hotel','Retail Store',
+              'Pub / Bar / Brewery','Other',
             ].map(type => (
               <span key={type} className="text-sm text-zinc-600 bg-zinc-50 border border-zinc-200 px-3 py-1.5 rounded-lg font-medium">
                 {type}

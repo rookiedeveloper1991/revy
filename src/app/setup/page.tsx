@@ -162,6 +162,7 @@ function KeywordPreview({ businessType }: { businessType: string }) {
     fitness: ['great coaches', 'clean facility', 'motivating atmosphere', 'great equipment'],
     hotel: ['spotless rooms', 'friendly front desk', 'great location', 'comfortable beds'],
     retail: ['helpful staff', 'great selection', 'fair prices', 'quality products'],
+    pub_brewery: ['great craft beers', 'lively atmosphere', 'cracking live music', 'friendly bartenders'],
     other: ['great service', 'professional team', 'fair pricing', 'friendly staff'],
   }
 
