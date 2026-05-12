@@ -1,29 +1,10 @@
 import Link from 'next/link'
-import { UserButton } from '@clerk/nextjs'
-import { prisma } from '@/lib/prisma'
-import { getBusinessLabel } from '@/lib/keywords'
-import QRCodeImage from '@/components/QRCodeImage'
-import DeleteBusinessButton from '@/components/DeleteBusinessButton'
-import CopyLinkButton from '@/components/CopyLinkButton'
 
-async function getBusinesses() {
-  return prisma.business.findMany({
-    orderBy: { createdAt: 'desc' },
-    include: {
-      sessions: { select: { rating: true, postedAt: true } },
-      _count: { select: { feedback: true } },
-    },
-  })
-}
-
-export default async function Dashboard() {
-  const businesses = await getBusinesses()
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
-
+export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gray-950 text-white">
       {/* Navbar */}
-      <nav className="border-b border-white/10 px-6 py-4 flex items-center justify-between">
+      <nav className="border-b border-white/10 px-6 py-4 flex items-center justify-between max-w-6xl mx-auto">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-black text-sm">
             R
@@ -31,150 +12,202 @@ export default async function Dashboard() {
           <span className="font-bold text-lg">Revy</span>
         </div>
         <div className="flex items-center gap-3">
-          <Link
-            href="/setup"
-            className="flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors"
-          >
-            <span className="text-lg leading-none">+</span> Add Business
+          <Link href="/sign-in" className="text-sm text-gray-400 hover:text-white transition-colors">
+            Sign in
           </Link>
-          <UserButton afterSignOutUrl="/sign-in" />
+          <Link
+            href="/sign-up"
+            className="text-sm font-semibold bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-xl transition-colors"
+          >
+            Get Started Free
+          </Link>
         </div>
       </nav>
 
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-gray-400 mt-1 text-sm">Manage your review funnels and track performance.</p>
+      {/* Hero */}
+      <section className="max-w-4xl mx-auto px-6 pt-24 pb-20 text-center">
+        <div className="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-semibold px-4 py-2 rounded-full mb-8">
+          ⭐ Turn every happy customer into a 5-star review
         </div>
+        <h1 className="text-5xl md:text-6xl font-black leading-tight mb-6">
+          More Google reviews.{' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">
+            Less effort.
+          </span>
+        </h1>
+        <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+          Revy sits between your customer and Google. They scan a QR code, pick a rating, and we write the review for them — so they actually post it.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link
+            href="/sign-up"
+            className="inline-flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-700 text-white font-bold px-8 py-4 rounded-2xl text-lg transition-colors"
+          >
+            Start for free →
+          </Link>
+          <a
+            href="#how-it-works"
+            className="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-8 py-4 rounded-2xl text-lg transition-colors"
+          >
+            See how it works
+          </a>
+        </div>
+        <p className="text-xs text-gray-500 mt-5">No credit card required · Takes 2 minutes to set up</p>
+      </section>
 
-        {/* Summary stats */}
-        {businesses.length > 0 && (() => {
-          const allSessions = businesses.flatMap(b => b.sessions)
-          const totalScans = allSessions.length
-          const totalPosted = allSessions.filter(s => s.postedAt).length
-          const ratingsWithValue = allSessions.filter(s => s.rating !== null)
-          const avgRating = ratingsWithValue.length
-            ? (ratingsWithValue.reduce((sum, s) => sum + (s.rating ?? 0), 0) / ratingsWithValue.length).toFixed(1)
-            : '—'
-          const totalNegative = businesses.reduce((sum, b) => sum + b._count.feedback, 0)
-
-          return (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
-              {[
-                { label: 'Total Scans', value: totalScans, icon: '📲' },
-                { label: 'Posted to Google', value: totalPosted, icon: '⭐' },
-                { label: 'Avg Rating', value: avgRating, icon: '📊' },
-                { label: 'Private Feedback', value: totalNegative, icon: '🔒' },
-              ].map(stat => (
-                <div key={stat.label} className="bg-white/5 border border-white/10 rounded-2xl p-5">
-                  <div className="text-2xl mb-2">{stat.icon}</div>
-                  <div className="text-3xl font-black text-white">{stat.value}</div>
-                  <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          )
-        })()}
-
-        {/* Empty state */}
-        {businesses.length === 0 && (
-          <div className="text-center py-24 border-2 border-dashed border-white/10 rounded-3xl">
-            <div className="text-5xl mb-4">🏪</div>
-            <h2 className="text-xl font-bold mb-2">No businesses yet</h2>
-            <p className="text-gray-400 text-sm mb-6">Add your first business to generate a review QR code.</p>
-            <Link href="/setup" className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
-              + Add Business
-            </Link>
-          </div>
-        )}
-
-        {/* Business cards */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {businesses.map(business => {
-            const funnelUrl = `${appUrl}/r/${business.slug}`
-            const sessions = business.sessions
-            const scans = sessions.length
-            const posted = sessions.filter(s => s.postedAt).length
-            const rated = sessions.filter(s => s.rating !== null)
-            const avgRating = rated.length
-              ? (rated.reduce((sum, s) => sum + (s.rating ?? 0), 0) / rated.length).toFixed(1)
-              : null
-            const negativeFeedback = business._count.feedback
-            const conversionRate = scans > 0 ? Math.round((posted / scans) * 100) : 0
-
-            return (
-              <div key={business.id} className="bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col gap-5">
-                {/* Top row */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white text-xl font-black flex-shrink-0">
-                      {business.name.charAt(0)}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-white text-base">{business.name}</h3>
-                      <span className="text-xs bg-white/10 text-gray-300 px-2 py-0.5 rounded-full">
-                        {getBusinessLabel(business.type)}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Link href={`/edit/${business.id}`} className="text-gray-500 hover:text-violet-400 transition-colors text-xs font-medium">✏️</Link>
-                    <DeleteBusinessButton id={business.id} />
-                  </div>
-                </div>
-
-                {/* Stats row */}
-                <div className="grid grid-cols-4 gap-2 text-center">
-                  {[
-                    { val: scans, lbl: 'Scans' },
-                    { val: posted, lbl: 'Posted' },
-                    { val: avgRating ?? '—', lbl: 'Avg ★' },
-                    { val: `${conversionRate}%`, lbl: 'Conv.' },
-                  ].map(s => (
-                    <div key={s.lbl} className="bg-white/5 rounded-xl py-2 px-1">
-                      <div className="text-lg font-black text-white">{s.val}</div>
-                      <div className="text-[10px] text-gray-400">{s.lbl}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {negativeFeedback > 0 && (
-                  <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
-                    <span className="text-amber-400 text-sm">🔒</span>
-                    <span className="text-xs text-amber-300 font-medium">
-                      {negativeFeedback} private feedback{negativeFeedback > 1 ? 's' : ''} need attention
-                    </span>
-                  </div>
-                )}
-
-                {/* QR code + actions */}
-                <div className="flex items-center gap-4">
-                  <div className="bg-white p-2 rounded-xl flex-shrink-0">
-                    <QRCodeImage url={funnelUrl} size={80} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-gray-400 mb-2">Review link</p>
-                    <p className="text-xs text-violet-300 font-mono truncate mb-3">{funnelUrl}</p>
-                    <div className="flex gap-2">
-                      <CopyLinkButton url={funnelUrl} />
-                      <a
-                        href={funnelUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 text-center text-xs font-semibold bg-white/10 hover:bg-white/15 text-white py-2 rounded-lg transition-colors"
-                      >
-                        Preview →
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )
-          })}
+      {/* Social proof bar */}
+      <div className="border-y border-white/10 bg-white/5 py-5">
+        <div className="max-w-4xl mx-auto px-6 flex flex-wrap items-center justify-center gap-8 text-sm text-gray-400">
+          <span>🏪 Works for restaurants, salons, clinics &amp; more</span>
+          <span>⚡ QR code generated instantly</span>
+          <span>🔒 Negative feedback stays private</span>
+          <span>🤖 AI writes the review for the customer</span>
         </div>
       </div>
+
+      {/* How it works */}
+      <section id="how-it-works" className="max-w-5xl mx-auto px-6 py-24">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl md:text-4xl font-black mb-4">How Revy works</h2>
+          <p className="text-gray-400 text-lg">Three steps. Thirty seconds. Done.</p>
+        </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              step: '1',
+              icon: '📲',
+              title: 'Customer scans your QR code',
+              desc: 'Print or display your Revy QR code at checkout, at the table, or on a receipt. One scan is all it takes.',
+            },
+            {
+              step: '2',
+              icon: '🤖',
+              title: 'AI builds a personalised review',
+              desc: 'We ask a quick rating + 3 keywords. Our AI generates 3 natural, human-sounding review options to choose from.',
+            },
+            {
+              step: '3',
+              icon: '⭐',
+              title: 'Review is posted to Google',
+              desc: 'The customer copies their favourite template and we open Google Reviews for them. One tap to post.',
+            },
+          ].map(item => (
+            <div key={item.step} className="bg-white/5 border border-white/10 rounded-3xl p-8">
+              <div className="text-4xl mb-4">{item.icon}</div>
+              <div className="text-xs font-bold text-violet-400 uppercase tracking-widest mb-2">Step {item.step}</div>
+              <h3 className="text-lg font-bold mb-3">{item.title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="bg-white/5 border-y border-white/10 py-24">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-black mb-4">Everything you need to grow your reputation</h2>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {[
+              {
+                icon: '🔒',
+                title: 'Negative feedback stays private',
+                desc: 'Unhappy customers (1–3★) are routed to a private feedback form — never to Google. Protect your rating automatically.',
+              },
+              {
+                icon: '✍️',
+                title: 'AI-written, human-feeling reviews',
+                desc: 'Powered by advanced AI trained on real review language. Each template sounds genuine, not generated.',
+              },
+              {
+                icon: '📊',
+                title: 'Dashboard with real analytics',
+                desc: 'See scans, conversion rate, average rating, and private feedback all in one place.',
+              },
+              {
+                icon: '🏷️',
+                title: '16 business types supported',
+                desc: 'Restaurant, salon, dental, auto repair, hotel, and more — keywords and prompts tailored to your industry.',
+              },
+              {
+                icon: '📲',
+                title: 'QR code in seconds',
+                desc: 'Create a business, get a QR code instantly. Print it, share it, embed it anywhere.',
+              },
+              {
+                icon: '🌐',
+                title: 'No app download needed',
+                desc: "Works entirely in the customer's browser. Nothing to install, nothing to sign up for on their end.",
+              },
+            ].map(f => (
+              <div key={f.title} className="flex gap-4 bg-white/5 border border-white/10 rounded-2xl p-6">
+                <div className="text-3xl flex-shrink-0">{f.icon}</div>
+                <div>
+                  <h3 className="font-bold mb-1">{f.title}</h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Business types */}
+      <section className="max-w-5xl mx-auto px-6 py-24 text-center">
+        <h2 className="text-3xl font-black mb-4">Built for every local business</h2>
+        <p className="text-gray-400 mb-10">Industry-specific keywords and AI prompts for each business type.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          {[
+            '🍕 Restaurant', '☕ Café', '💇 Salon', '✂️ Barbershop', '💆 Spa',
+            '🦷 Dental', '🏥 Medical', '🔧 Auto Repair', '❄️ HVAC', '🚿 Plumbing',
+            '🧹 Cleaning', '🌿 Landscaping', '💪 Fitness', '🏨 Hotel', '🛍️ Retail',
+          ].map(type => (
+            <span key={type} className="bg-white/10 border border-white/10 text-sm px-4 py-2 rounded-full">
+              {type}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-gradient-to-br from-violet-900/40 to-cyan-900/20 border-y border-white/10 py-24">
+        <div className="max-w-2xl mx-auto px-6 text-center">
+          <h2 className="text-4xl font-black mb-5">Ready to get more reviews?</h2>
+          <p className="text-gray-400 text-lg mb-10">
+            Set up your first business in under 2 minutes. Free to start — no credit card required.
+          </p>
+          <Link
+            href="/sign-up"
+            className="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white font-bold px-10 py-5 rounded-2xl text-xl transition-colors"
+          >
+            Create your free account →
+          </Link>
+          <p className="text-xs text-gray-500 mt-5">
+            Already have an account?{' '}
+            <Link href="/sign-in" className="text-violet-400 hover:text-violet-300">
+              Sign in
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-8">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-black text-xs">
+              R
+            </div>
+            <span>Revy &copy; {new Date().getFullYear()}</span>
+          </div>
+          <div className="flex gap-6">
+            <Link href="/sign-in" className="hover:text-white transition-colors">Sign in</Link>
+            <Link href="/sign-up" className="hover:text-white transition-colors">Sign up</Link>
+            <Link href="/dashboard" className="hover:text-white transition-colors">Dashboard</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
-

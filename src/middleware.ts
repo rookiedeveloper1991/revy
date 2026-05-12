@@ -1,8 +1,8 @@
 import { authMiddleware } from '@clerk/nextjs/server'
 
 export default authMiddleware({
-  // Review funnel pages are public — customers don't need to log in
-  publicRoutes: ['/r/:slug*'],
+  // Public routes — no login required
+  publicRoutes: ['/', '/r/:slug*', '/sign-in(.*)', '/sign-up(.*)'],
 })
 
 export const config = {
