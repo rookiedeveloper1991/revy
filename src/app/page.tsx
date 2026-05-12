@@ -14,13 +14,13 @@ export default function LandingPage() {
             </div>
             <span className="font-bold tracking-tight text-zinc-900">Revy</span>
           </div>
-          <nav className="hidden md:flex items-center gap-8 text-sm text-zinc-500">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-700">
             <a href="#how-it-works" className="hover:text-zinc-900 transition-colors">How it works</a>
             <a href="#features" className="hover:text-zinc-900 transition-colors">Features</a>
             <a href="#pricing" className="hover:text-zinc-900 transition-colors">Pricing</a>
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/sign-in" className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors hidden md:block">
+            <Link href="/sign-in" className="text-sm font-semibold text-zinc-700 hover:text-zinc-900 transition-colors hidden md:block">
               Sign in
             </Link>
             <Link href="/sign-up" className="text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-colors">
