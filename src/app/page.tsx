@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import DemoPhone from '@/components/DemoPhone'
 
 export default function LandingPage() {
   return (
@@ -164,30 +165,41 @@ export default function LandingPage() {
             Revy removes every obstacle between a happy customer and a posted Google review.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              n: '01',
-              title: 'Scan the QR code',
-              desc: 'Display your Revy QR code at checkout, on a receipt, or at the counter. One scan opens the flow — no app, no login.',
-            },
-            {
-              n: '02',
-              title: 'AI writes the review',
-              desc: 'They pick a star rating and a few keywords. Our AI generates 3 genuine, human-sounding review options in seconds.',
-            },
-            {
-              n: '03',
-              title: 'Posted to Google',
-              desc: 'They copy their favourite template, we open Google Reviews, they paste and post. Done in under 30 seconds.',
-            },
-          ].map(step => (
-            <div key={step.n}>
-              <div className="font-display text-5xl font-black text-zinc-100 mb-4 select-none">{step.n}</div>
-              <h3 className="font-bold text-zinc-900 text-base mb-2">{step.title}</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed">{step.desc}</p>
-            </div>
-          ))}
+
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          {/* Steps */}
+          <div className="space-y-0">
+            {[
+              {
+                n: '01',
+                title: 'Scan the QR code',
+                desc: 'Display your Revy QR code at checkout, on a receipt, or at the counter. One scan opens the flow — no app, no login.',
+              },
+              {
+                n: '02',
+                title: 'AI writes the review',
+                desc: 'They pick a star rating and a few keywords. Our AI generates 3 genuine, human-sounding review options in seconds.',
+              },
+              {
+                n: '03',
+                title: 'Posted to Google',
+                desc: 'They copy their favourite template, we open Google Reviews, they paste and post. Done in under 30 seconds.',
+              },
+            ].map((step, i) => (
+              <div key={step.n} className={`flex gap-6 py-8 ${i < 2 ? 'border-b border-zinc-100' : ''}`}>
+                <div className="font-display text-4xl font-black text-zinc-100 select-none w-12 flex-shrink-0 leading-none pt-1">{step.n}</div>
+                <div>
+                  <h3 className="font-bold text-zinc-900 text-base mb-2">{step.title}</h3>
+                  <p className="text-zinc-500 text-sm leading-relaxed">{step.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Animated demo */}
+          <div className="flex justify-center">
+            <DemoPhone />
+          </div>
         </div>
       </section>
 
