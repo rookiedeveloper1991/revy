@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Business {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  type      String
+  googleUrl String
+  createdAt DateTime @default(now())
+
+  sessions  ReviewSession[]
+  feedback  PrivateFeedback[]
+}
+
+// Tracks every time the review funnel is opened
+model ReviewSession {
+  id           String    @id @default(cuid())
+  businessId   String
+  business     Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  rating       Int?      // 1-5, set after rating step
+  keywords     String    @default("[]") // JSON array
+  templateUsed String?   // "short" | "medium" | "detailed"
+  postedAt     DateTime? // when user clicked "Post to Google"
+  createdAt    DateTime  @default(now())
+}
+
+// Captures unhappy customer feedback privately (never goes to Google)
+model PrivateFeedback {
+  id           String   @id @default(cuid())
+  businessId   String
+  business     Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  rating       Int
+  message      String
+  contactName  String?
+  contactEmail String?
+  contactPhone String?
+  createdAt    DateTime @default(now())
+}
