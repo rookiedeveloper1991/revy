@@ -16,6 +16,7 @@ export default function LandingPage() {
           <nav className="hidden md:flex items-center gap-8 text-sm text-zinc-500">
             <a href="#how-it-works" className="hover:text-zinc-900 transition-colors">How it works</a>
             <a href="#features" className="hover:text-zinc-900 transition-colors">Features</a>
+            <a href="#pricing" className="hover:text-zinc-900 transition-colors">Pricing</a>
           </nav>
           <div className="flex items-center gap-3">
             <Link href="/sign-in" className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors hidden md:block">
@@ -54,8 +55,8 @@ export default function LandingPage() {
             <div className="flex items-center gap-8 mt-10 pt-8 border-t border-zinc-100">
               {[
                 { val: '2 min', label: 'to set up' },
-                { val: '0', label: 'app downloads' },
-                { val: '3×', label: 'more reviews posted' },
+                { val: '0', label: 'app downloads needed' },
+                { val: 'Free', label: 'to get started' },
               ].map(s => (
                 <div key={s.label}>
                   <div className="font-display text-2xl font-black text-zinc-900">{s.val}</div>
@@ -68,12 +69,9 @@ export default function LandingPage() {
           {/* Phone mockup */}
           <div className="flex justify-center md:justify-end">
             <div className="relative w-[260px]">
-              {/* Shadow/glow */}
               <div className="absolute -inset-4 bg-indigo-100 rounded-[3rem] blur-2xl opacity-60 -z-10" />
-              {/* Frame */}
               <div className="bg-zinc-800 rounded-[2.5rem] p-3 shadow-2xl">
                 <div className="bg-zinc-50 rounded-[2rem] overflow-hidden pb-6">
-                  {/* Status bar */}
                   <div className="flex justify-between items-center px-5 pt-4 pb-2 bg-white">
                     <span className="text-[10px] text-zinc-400 font-medium">9:41</span>
                     <div className="w-10 h-1 bg-zinc-200 rounded-full" />
@@ -82,12 +80,10 @@ export default function LandingPage() {
                       <div className="w-3 h-1.5 bg-zinc-300 rounded-sm" />
                     </div>
                   </div>
-                  {/* App content */}
                   <div className="bg-white px-5 pt-5">
                     <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-xs text-white mb-3">R</div>
                     <p className="text-[10px] text-zinc-400 mb-0.5">Mario&apos;s Pizzeria</p>
                     <h3 className="font-bold text-sm text-zinc-900 mb-5">How was your experience?</h3>
-                    {/* Stars */}
                     <div className="flex gap-2 mb-5">
                       {[1,2,3,4,5].map(s => (
                         <div
@@ -102,7 +98,6 @@ export default function LandingPage() {
                     <div className="bg-indigo-600 rounded-xl py-2.5 text-center text-xs font-semibold text-white mb-3">
                       Continue →
                     </div>
-                    {/* Keywords */}
                     <div className="grid grid-cols-2 gap-1.5 pb-1">
                       {['Great food', 'Fast service', 'Cozy vibe', 'Good value'].map(kw => (
                         <div key={kw} className="bg-zinc-100 rounded-lg py-1.5 text-center text-[10px] text-zinc-500 font-medium">{kw}</div>
@@ -116,7 +111,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Trusted by bar */}
+      {/* Industry bar */}
       <div className="bg-zinc-50 border-y border-zinc-100 py-5">
         <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs text-zinc-400 font-medium uppercase tracking-wider">
           {['Restaurants', 'Salons', 'Dental Clinics', 'Auto Repair', 'Hotels', 'Spas', 'Fitness Studios'].map(t => (
@@ -124,6 +119,39 @@ export default function LandingPage() {
           ))}
         </div>
       </div>
+
+      {/* Problem statement */}
+      <section className="max-w-6xl mx-auto px-6 py-24">
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div>
+            <p className="text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-4">The problem</p>
+            <h2 className="font-display text-4xl font-black tracking-tight text-zinc-900 mb-6">
+              Your customers want to leave a review.<br />
+              <span className="text-zinc-400">They just never do.</span>
+            </h2>
+            <p className="text-zinc-500 text-base leading-relaxed mb-6">
+              Most happy customers intend to leave a Google review — but when the moment passes, life gets in the way. Opening Google, finding your business, writing something meaningful from scratch — it&apos;s too many steps.
+            </p>
+            <p className="text-zinc-500 text-base leading-relaxed">
+              Meanwhile, your unhappy customers <span className="text-zinc-900 font-semibold">do</span> follow through — because frustration is a stronger motivator than satisfaction. So your Google rating slowly drifts down, even when most customers leave happy.
+            </p>
+          </div>
+          <div className="space-y-4">
+            {[
+              { pct: '72%', text: 'of customers say they\'d leave a review if asked directly' },
+              { pct: '53%', text: 'abandon the process because writing from scratch feels like too much effort' },
+              { pct: '1 star', text: 'drop in average rating can cost a local business up to 9% of revenue' },
+            ].map(stat => (
+              <div key={stat.pct} className="flex gap-5 items-start bg-zinc-50 border border-zinc-100 rounded-2xl p-5">
+                <div className="font-display text-3xl font-black text-indigo-600 flex-shrink-0 leading-none pt-1">{stat.pct}</div>
+                <p className="text-sm text-zinc-600 leading-relaxed">{stat.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="border-t border-zinc-100" />
 
       {/* How it works */}
       <section id="how-it-works" className="max-w-6xl mx-auto px-6 py-24">
@@ -133,29 +161,28 @@ export default function LandingPage() {
             30 seconds for your customer.<br />Lifetime value for your business.
           </h2>
           <p className="text-zinc-500 max-w-lg mx-auto text-sm leading-relaxed">
-            Most customers want to leave a review but give up because it&apos;s too much effort. Revy makes it effortless.
+            Revy removes every obstacle between a happy customer and a posted Google review.
           </p>
         </div>
-
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {
               n: '01',
               title: 'Scan the QR code',
-              desc: 'Your customer scans a QR code at checkout, on a receipt, or on your counter. No app needed — it opens instantly in their browser.',
+              desc: 'Display your Revy QR code at checkout, on a receipt, or at the counter. One scan opens the flow — no app, no login.',
             },
             {
               n: '02',
               title: 'AI writes the review',
-              desc: 'They pick a star rating and a few keywords. Our AI generates 3 genuine, human-sounding review templates in seconds.',
+              desc: 'They pick a star rating and a few keywords. Our AI generates 3 genuine, human-sounding review options in seconds.',
             },
             {
               n: '03',
               title: 'Posted to Google',
-              desc: 'They copy their favourite template, we open Google Reviews, they paste and post. Done — in under 30 seconds.',
+              desc: 'They copy their favourite template, we open Google Reviews, they paste and post. Done in under 30 seconds.',
             },
-          ].map((step) => (
-            <div key={step.n} className="relative">
+          ].map(step => (
+            <div key={step.n}>
               <div className="font-display text-5xl font-black text-zinc-100 mb-4 select-none">{step.n}</div>
               <h3 className="font-bold text-zinc-900 text-base mb-2">{step.title}</h3>
               <p className="text-zinc-500 text-sm leading-relaxed">{step.desc}</p>
@@ -173,7 +200,6 @@ export default function LandingPage() {
               Everything you need.<br />Nothing you don&apos;t.
             </h2>
           </div>
-
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
@@ -182,23 +208,23 @@ export default function LandingPage() {
               },
               {
                 title: 'AI-written reviews',
-                desc: 'Three templates per session, tailored to your business type, their rating, and the keywords they picked. Natural language every time.',
+                desc: 'Three templates per session, tailored to your business type, rating, and keywords. Natural language every time.',
               },
               {
                 title: 'Real-time dashboard',
-                desc: 'Track scans, conversion rate, average rating, and private feedback. Know exactly how your reputation is performing.',
+                desc: 'Track scans, conversion rate, average rating, and private feedback count per business.',
               },
               {
                 title: 'Instant QR code',
-                desc: 'Create a business, download a print-ready 600px PNG QR code immediately. No design tool, no waiting.',
+                desc: 'Create a business, download a print-ready PNG QR code immediately. No design tool, no waiting.',
               },
               {
                 title: '16 business categories',
-                desc: 'Industry-specific keywords and AI prompts for restaurants, salons, dental clinics, auto shops, hotels, and more.',
+                desc: 'Industry-specific keywords and AI prompts for restaurants, salons, dental clinics, auto shops, and more.',
               },
               {
                 title: 'Works on any phone',
-                desc: 'The entire flow runs in the customer\'s browser. No app to download, no account to create on their end.',
+                desc: 'The entire flow runs in the browser. No app to download, no account to create on their end.',
               },
             ].map(f => (
               <div key={f.title} className="bg-white rounded-2xl p-6 border border-zinc-100 shadow-sm">
@@ -207,6 +233,130 @@ export default function LandingPage() {
                 </div>
                 <h3 className="font-semibold text-zinc-900 text-sm mb-2">{f.title}</h3>
                 <p className="text-zinc-500 text-sm leading-relaxed">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="max-w-6xl mx-auto px-6 py-24">
+        <div className="text-center mb-16">
+          <p className="text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-3">Pricing</p>
+          <h2 className="font-display text-4xl font-black tracking-tight text-zinc-900 mb-4">
+            Simple, honest pricing.
+          </h2>
+          <p className="text-zinc-500 text-sm max-w-md mx-auto">
+            Start free. Upgrade when you&apos;re ready. No hidden fees, no long-term contracts.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+          {/* Free */}
+          <div className="border border-zinc-200 rounded-3xl p-8">
+            <div className="mb-6">
+              <h3 className="font-bold text-zinc-900 text-lg mb-1">Free</h3>
+              <p className="text-zinc-500 text-sm">Perfect for trying it out.</p>
+            </div>
+            <div className="mb-8">
+              <span className="font-display text-5xl font-black text-zinc-900">$0</span>
+              <span className="text-zinc-400 text-sm ml-2">forever</span>
+            </div>
+            <ul className="space-y-3 mb-8">
+              {[
+                '1 business location',
+                'Unlimited customer scans',
+                'AI-generated review templates',
+                'QR code download (PNG)',
+                'Private feedback capture',
+                'Basic analytics dashboard',
+              ].map(item => (
+                <li key={item} className="flex items-start gap-3 text-sm text-zinc-600">
+                  <span className="text-indigo-500 font-bold flex-shrink-0 mt-0.5">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link href="/sign-up" className="block text-center bg-zinc-900 hover:bg-zinc-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+              Get started free
+            </Link>
+          </div>
+
+          {/* Pro */}
+          <div className="border-2 border-indigo-600 rounded-3xl p-8 relative shadow-lg shadow-indigo-100">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+              <span className="bg-indigo-600 text-white text-xs font-bold px-4 py-1 rounded-full">Most popular</span>
+            </div>
+            <div className="mb-6">
+              <h3 className="font-bold text-zinc-900 text-lg mb-1">Pro</h3>
+              <p className="text-zinc-500 text-sm">For growing businesses and agencies.</p>
+            </div>
+            <div className="mb-8">
+              <span className="font-display text-5xl font-black text-zinc-900">$29</span>
+              <span className="text-zinc-400 text-sm ml-2">/ month</span>
+            </div>
+            <ul className="space-y-3 mb-8">
+              {[
+                'Unlimited business locations',
+                'Unlimited customer scans',
+                'AI-generated review templates',
+                'QR code download (PNG)',
+                'Private feedback inbox',
+                'Advanced analytics',
+                'Priority support',
+              ].map(item => (
+                <li key={item} className="flex items-start gap-3 text-sm text-zinc-600">
+                  <span className="text-indigo-500 font-bold flex-shrink-0 mt-0.5">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link href="/sign-up" className="block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+              Start free trial
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-zinc-50 border-y border-zinc-100 py-24">
+        <div className="max-w-3xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-xs font-semibold text-indigo-600 uppercase tracking-widest mb-3">FAQ</p>
+            <h2 className="font-display text-4xl font-black tracking-tight text-zinc-900">
+              Common questions
+            </h2>
+          </div>
+          <div className="space-y-0 divide-y divide-zinc-200">
+            {[
+              {
+                q: 'Will my customers actually use it?',
+                a: 'Yes — because it removes all the friction. They don\'t need an account, an app, or to write anything themselves. Most customers complete the flow in under 30 seconds.',
+              },
+              {
+                q: 'What happens if a customer gives a low rating?',
+                a: 'Customers who rate 1–3 stars are redirected to a private feedback form instead of Google. Only you see that feedback. Your Google page is protected from negative reviews.',
+              },
+              {
+                q: 'Do I need to install anything?',
+                a: 'No. Revy is entirely web-based. You log in at getrevy.co, create your business, and download a QR code. Your customers open it in their phone browser — no app needed on either side.',
+              },
+              {
+                q: 'Is the AI-generated review detectable?',
+                a: 'Our AI is prompted to write the way your specific customer would — based on their rating, keywords, and your business type. The output reads as a genuine personal review, not a template.',
+              },
+              {
+                q: 'Can I use Revy for multiple locations?',
+                a: 'Yes. The Free plan supports 1 location. The Pro plan gives you unlimited locations — ideal if you run multiple branches or manage reviews for clients.',
+              },
+              {
+                q: 'Can I cancel anytime?',
+                a: 'Yes, no contracts. Cancel your Pro subscription any time and you\'ll stay on Pro until the end of the billing period, then drop to Free.',
+              },
+            ].map(item => (
+              <div key={item.q} className="py-6">
+                <h3 className="font-semibold text-zinc-900 text-sm mb-2">{item.q}</h3>
+                <p className="text-zinc-500 text-sm leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>
@@ -267,6 +417,7 @@ export default function LandingPage() {
             <span className="text-sm text-zinc-400">Revy &copy; {new Date().getFullYear()}</span>
           </div>
           <div className="flex gap-6 text-sm text-zinc-400">
+            <a href="#pricing" className="hover:text-zinc-900 transition-colors">Pricing</a>
             <Link href="/sign-in" className="hover:text-zinc-900 transition-colors">Sign in</Link>
             <Link href="/sign-up" className="hover:text-zinc-900 transition-colors">Sign up</Link>
             <Link href="/dashboard" className="hover:text-zinc-900 transition-colors">Dashboard</Link>
