@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { generateReviewTemplates } from '@/lib/claude'
 import { prisma } from '@/lib/prisma'
+
+export const dynamic = 'force-dynamic'
 import { getBusinessLabel } from '@/lib/keywords'
 
 export async function POST(req: NextRequest) {

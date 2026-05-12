@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 
+export const dynamic = 'force-dynamic'
+
 // POST /api/track — create a new session when funnel loads
 export async function POST(req: NextRequest) {
   const body = await req.json() as { businessId: string }
