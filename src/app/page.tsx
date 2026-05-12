@@ -67,46 +67,10 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Phone mockup */}
+          {/* Animated phone demo */}
           <div className="flex justify-center md:justify-end">
-            <div className="relative w-[260px]">
-              <div className="absolute -inset-4 bg-indigo-100 rounded-[3rem] blur-2xl opacity-60 -z-10" />
-              <div className="bg-zinc-800 rounded-[2.5rem] p-3 shadow-2xl">
-                <div className="bg-zinc-50 rounded-[2rem] overflow-hidden pb-6">
-                  <div className="flex justify-between items-center px-5 pt-4 pb-2 bg-white">
-                    <span className="text-[10px] text-zinc-400 font-medium">9:41</span>
-                    <div className="w-10 h-1 bg-zinc-200 rounded-full" />
-                    <div className="flex gap-0.5">
-                      <div className="w-3 h-1.5 bg-zinc-300 rounded-sm" />
-                      <div className="w-3 h-1.5 bg-zinc-300 rounded-sm" />
-                    </div>
-                  </div>
-                  <div className="bg-white px-5 pt-5">
-                    <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-black text-xs text-white mb-3">R</div>
-                    <p className="text-[10px] text-zinc-400 mb-0.5">Mario&apos;s Pizzeria</p>
-                    <h3 className="font-bold text-sm text-zinc-900 mb-5">How was your experience?</h3>
-                    <div className="flex gap-2 mb-5">
-                      {[1,2,3,4,5].map(s => (
-                        <div
-                          key={s}
-                          className={`flex-1 aspect-square rounded-xl flex items-center justify-center text-base font-bold
-                            ${s <= 4 ? 'bg-indigo-600 text-white' : 'bg-zinc-100 text-zinc-300'}`}
-                        >
-                          ★
-                        </div>
-                      ))}
-                    </div>
-                    <div className="bg-indigo-600 rounded-xl py-2.5 text-center text-xs font-semibold text-white mb-3">
-                      Continue →
-                    </div>
-                    <div className="grid grid-cols-2 gap-1.5 pb-1">
-                      {['Great food', 'Fast service', 'Cozy vibe', 'Good value'].map(kw => (
-                        <div key={kw} className="bg-zinc-100 rounded-lg py-1.5 text-center text-[10px] text-zinc-500 font-medium">{kw}</div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="scale-110 origin-center md:origin-right">
+              <DemoPhone />
             </div>
           </div>
         </div>
