@@ -56,12 +56,19 @@ export default function LandingPage() {
       </section>
 
       {/* Social proof bar */}
-      <div className="border-y border-white/10 bg-white/5 py-5">
-        <div className="max-w-4xl mx-auto px-6 flex flex-wrap items-center justify-center gap-8 text-sm text-gray-400">
-          <span>🏪 Works for restaurants, salons, clinics &amp; more</span>
-          <span>⚡ QR code generated instantly</span>
-          <span>🔒 Negative feedback stays private</span>
-          <span>🤖 AI writes the review for the customer</span>
+      <div className="border-y border-white/10 bg-white/5 py-4">
+        <div className="max-w-5xl mx-auto px-6 flex items-center justify-center gap-0 text-sm text-gray-400 overflow-x-auto">
+          {[
+            { icon: '🏪', text: 'Restaurants, salons, clinics & more' },
+            { icon: '⚡', text: 'QR code in seconds' },
+            { icon: '🔒', text: 'Negative feedback stays private' },
+            { icon: '🤖', text: 'AI writes the review' },
+          ].map((item, i) => (
+            <div key={i} className="flex items-center gap-2 px-6 whitespace-nowrap border-r border-white/10 last:border-r-0">
+              <span>{item.icon}</span>
+              <span>{item.text}</span>
+            </div>
+          ))}
         </div>
       </div>
 
