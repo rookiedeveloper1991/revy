@@ -9,14 +9,20 @@ export async function generateReviewTemplates({
   businessType,
   rating,
   keywords,
+  language = 'en',
 }: {
   businessName: string
   businessType: string
   rating: number
   keywords: string[]
+  language?: string
 }): Promise<ReviewTemplates> {
   const stars = '★'.repeat(rating)
   const keywordList = keywords.join(', ')
+
+  const languageInstruction = language && !language.startsWith('en')
+    ? `IMPORTANT: Write all three reviews in the language with BCP-47 code "${language}". If you are not confident in that language, fall back to English.`
+    : 'Write in English.'
 
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
@@ -41,6 +47,7 @@ Always return valid JSON only, with no markdown, no code blocks, no extra text.`
           content: `Write 3 Google review templates for a customer who visited "${businessName}" (a ${businessType} business).
 Rating: ${stars} (${rating}/5)
 Keywords the customer highlighted: ${keywordList}
+${languageInstruction}
 
 Generate exactly 3 reviews:
 1. SHORT: 1-2 sentences. Casual, punchy, genuine.
@@ -70,6 +77,5 @@ Return ONLY this JSON:
   }
 
   const text = data.choices[0].message.content.trim()
-  const parsed = JSON.parse(text) as ReviewTemplates
-  return parsed
+  return JSON.parse(text) as ReviewTemplates
 }

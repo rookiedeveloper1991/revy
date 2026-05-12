@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { UserButton } from '@clerk/nextjs'
 import { prisma } from '@/lib/prisma'
 import { getBusinessLabel } from '@/lib/keywords'
+import { checkScanLimit } from '@/lib/plan'
 import QRCodeImage from '@/components/QRCodeImage'
 import DeleteBusinessButton from '@/components/DeleteBusinessButton'
 import CopyLinkButton from '@/components/CopyLinkButton'
@@ -23,8 +24,15 @@ export default async function Dashboard() {
   const { userId } = auth()
   if (!userId) redirect('/sign-in')
 
-  const businesses = await getBusinesses(userId)
+  const [businesses, usage] = await Promise.all([
+    getBusinesses(userId),
+    checkScanLimit(userId),
+  ])
+
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
+  const isFree = usage.plan === 'free'
+  const usagePct = Math.min(100, Math.round((usage.scansUsed / usage.scansLimit) * 100))
+  const nearLimit = usagePct >= 80
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
@@ -49,9 +57,44 @@ export default async function Dashboard() {
 
       <div className="max-w-6xl mx-auto px-6 py-10">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-gray-400 mt-1 text-sm">Manage your review funnels and track performance.</p>
+        <div className="flex items-start justify-between mb-8 gap-4 flex-wrap">
+          <div>
+            <h1 className="text-3xl font-bold">Dashboard</h1>
+            <p className="text-gray-400 mt-1 text-sm">Manage your review funnels and track performance.</p>
+          </div>
+          {/* Plan + usage badge */}
+          <div className="bg-white/5 border border-white/10 rounded-2xl px-5 py-4 min-w-[200px]">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                {isFree ? 'Free Plan' : 'Pro Plan'}
+              </span>
+              {isFree && (
+                <Link href="/upgrade" className="text-xs font-bold text-violet-400 hover:text-violet-300 transition-colors">
+                  Upgrade →
+                </Link>
+              )}
+            </div>
+            <div className="flex items-end gap-1 mb-2">
+              <span className="text-2xl font-black text-white">{usage.scansUsed}</span>
+              <span className="text-gray-500 text-sm mb-0.5">/ {usage.scansLimit} scans this month</span>
+            </div>
+            <div className="w-full bg-white/10 rounded-full h-1.5">
+              <div
+                className={`h-1.5 rounded-full transition-all ${nearLimit ? 'bg-amber-400' : 'bg-violet-500'}`}
+                style={{ width: `${usagePct}%` }}
+              />
+            </div>
+            {nearLimit && (
+              <p className="text-xs text-amber-400 mt-2">
+                {usage.scansUsed >= usage.scansLimit
+                  ? 'Limit reached — new scans are paused.'
+                  : `${usage.scansLimit - usage.scansUsed} scans left this month.`}
+                {isFree && (
+                  <Link href="/upgrade" className="ml-1 underline">Upgrade to Pro</Link>
+                )}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Summary stats */}
@@ -146,13 +189,24 @@ export default async function Dashboard() {
                   ))}
                 </div>
 
+                {/* Private feedback — locked for free users */}
                 {negativeFeedback > 0 && (
-                  <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
-                    <span className="text-amber-400 text-sm">🔒</span>
-                    <span className="text-xs text-amber-300 font-medium">
-                      {negativeFeedback} private feedback{negativeFeedback > 1 ? 's' : ''} need attention
-                    </span>
-                  </div>
+                  isFree ? (
+                    <Link href="/upgrade" className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 hover:bg-amber-500/20 transition-colors">
+                      <span className="text-amber-400 text-sm">🔒</span>
+                      <span className="text-xs text-amber-300 font-medium flex-1">
+                        {negativeFeedback} private feedback{negativeFeedback > 1 ? 's' : ''} — upgrade to read
+                      </span>
+                      <span className="text-xs text-amber-400 font-bold">Pro →</span>
+                    </Link>
+                  ) : (
+                    <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
+                      <span className="text-amber-400 text-sm">🔒</span>
+                      <span className="text-xs text-amber-300 font-medium">
+                        {negativeFeedback} private feedback{negativeFeedback > 1 ? 's' : ''} need attention
+                      </span>
+                    </div>
+                  )
                 )}
 
                 {/* QR code + actions */}

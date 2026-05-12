@@ -226,6 +226,10 @@ export default function LandingPage() {
                 title: 'Works on any phone',
                 desc: 'The entire flow runs in the browser. No app to download, no account to create on their end.',
               },
+              {
+                title: 'Reviews in the customer\'s language',
+                desc: 'We auto-detect the customer\'s browser language and generate the review in their native tongue — English, French, Spanish, German, and more.',
+              },
             ].map(f => (
               <div key={f.title} className="bg-white rounded-2xl p-6 border border-zinc-100 shadow-sm">
                 <div className="w-6 h-6 rounded-md bg-indigo-50 flex items-center justify-center mb-4">
@@ -256,7 +260,7 @@ export default function LandingPage() {
           <div className="border border-zinc-200 rounded-3xl p-8">
             <div className="mb-6">
               <h3 className="font-bold text-zinc-900 text-lg mb-1">Free</h3>
-              <p className="text-zinc-500 text-sm">Perfect for trying it out.</p>
+              <p className="text-zinc-500 text-sm">Try it with real customers, no commitment.</p>
             </div>
             <div className="mb-8">
               <span className="font-display text-5xl font-black text-zinc-900">$0</span>
@@ -264,16 +268,20 @@ export default function LandingPage() {
             </div>
             <ul className="space-y-3 mb-8">
               {[
-                '1 business location',
-                'Unlimited customer scans',
-                'AI-generated review templates',
-                'QR code download (PNG)',
-                'Private feedback capture',
-                'Basic analytics dashboard',
+                { text: '1 business location', note: null },
+                { text: '10 customer scans / month', note: null },
+                { text: 'AI-generated review templates', note: null },
+                { text: 'Reviews in English only', note: null },
+                { text: 'QR code (PNG download)', note: null },
+                { text: 'Private feedback', note: 'count visible, content locked' },
+                { text: 'Basic dashboard', note: 'scans only' },
               ].map(item => (
-                <li key={item} className="flex items-start gap-3 text-sm text-zinc-600">
+                <li key={item.text} className="flex items-start gap-3 text-sm">
                   <span className="text-indigo-500 font-bold flex-shrink-0 mt-0.5">✓</span>
-                  {item}
+                  <span>
+                    <span className="text-zinc-600">{item.text}</span>
+                    {item.note && <span className="text-zinc-400 text-xs ml-1">— {item.note}</span>}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -289,30 +297,34 @@ export default function LandingPage() {
             </div>
             <div className="mb-6">
               <h3 className="font-bold text-zinc-900 text-lg mb-1">Pro</h3>
-              <p className="text-zinc-500 text-sm">For growing businesses and agencies.</p>
+              <p className="text-zinc-500 text-sm">For businesses serious about their reputation.</p>
             </div>
             <div className="mb-8">
-              <span className="font-display text-5xl font-black text-zinc-900">$29</span>
+              <span className="font-display text-5xl font-black text-zinc-900">$19</span>
               <span className="text-zinc-400 text-sm ml-2">/ month</span>
             </div>
             <ul className="space-y-3 mb-8">
               {[
-                'Unlimited business locations',
-                'Unlimited customer scans',
-                'AI-generated review templates',
-                'QR code download (PNG)',
-                'Private feedback inbox',
-                'Advanced analytics',
-                'Priority support',
+                { text: 'Unlimited business locations', note: null },
+                { text: '100 customer scans / month', note: null },
+                { text: 'AI-generated review templates', note: null },
+                { text: 'Reviews in customer\'s language', note: 'auto-detected' },
+                { text: 'QR code (PNG download)', note: null },
+                { text: 'Full private feedback inbox', note: 'read & respond' },
+                { text: 'Full analytics', note: 'conversion, avg rating & more' },
+                { text: 'Priority support', note: null },
               ].map(item => (
-                <li key={item} className="flex items-start gap-3 text-sm text-zinc-600">
+                <li key={item.text} className="flex items-start gap-3 text-sm">
                   <span className="text-indigo-500 font-bold flex-shrink-0 mt-0.5">✓</span>
-                  {item}
+                  <span>
+                    <span className="text-zinc-600">{item.text}</span>
+                    {item.note && <span className="text-zinc-400 text-xs ml-1">— {item.note}</span>}
+                  </span>
                 </li>
               ))}
             </ul>
             <Link href="/sign-up" className="block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
-              Start free trial
+              Start free, upgrade anytime
             </Link>
           </div>
         </div>
