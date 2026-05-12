@@ -49,7 +49,7 @@ export default function LandingPage() {
               <Link href="/sign-up" className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm shadow-sm shadow-indigo-200">
                 Start free — no card needed
               </Link>
-              <a href="#how-it-works" className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors font-medium">
+              <a href="#how-it-works" className="text-sm text-zinc-800 hover:text-zinc-900 transition-colors font-semibold underline underline-offset-4">
                 See how it works →
               </a>
             </div>
