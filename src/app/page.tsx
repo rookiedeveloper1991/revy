@@ -78,7 +78,7 @@ export default function LandingPage() {
 
       {/* Industry bar */}
       <div className="bg-zinc-50 border-y border-zinc-100 py-5">
-        <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs text-zinc-400 font-medium uppercase tracking-wider">
+        <div className="max-w-5xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-xs text-zinc-600 font-bold uppercase tracking-wider">
           {['Restaurants', 'Salons', 'Dental Clinics', 'Auto Repair', 'Hotels', 'Spas', 'Fitness Studios'].map(t => (
             <span key={t}>{t}</span>
           ))}
