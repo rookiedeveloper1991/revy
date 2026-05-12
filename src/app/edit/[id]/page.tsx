@@ -40,7 +40,7 @@ export default function EditPage() {
         body: JSON.stringify({ name: name.trim(), type, googleUrl: googleUrl.trim() }),
       })
       if (!res.ok) throw new Error('Failed to update')
-      router.push('/')
+      router.push('/dashboard')
       router.refresh()
     } catch {
       setError('Something went wrong. Please try again.')
@@ -57,7 +57,7 @@ export default function EditPage() {
   return (
     <div className="min-h-screen bg-gray-950 text-white flex flex-col">
       <nav className="border-b border-white/10 px-6 py-4 flex items-center gap-4">
-        <Link href="/" className="text-gray-400 hover:text-white transition-colors text-sm">← Back</Link>
+        <Link href="/dashboard" className="text-gray-400 hover:text-white transition-colors text-sm">← Back</Link>
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center text-white font-black text-xs">R</div>
           <span className="font-bold text-sm">Revy</span>
@@ -124,7 +124,7 @@ export default function EditPage() {
             )}
 
             <div className="flex gap-3">
-              <Link href="/" className="flex-1 py-4 rounded-2xl border border-white/10 text-gray-400 font-semibold text-base text-center hover:border-white/20 transition-colors">
+              <Link href="/dashboard" className="flex-1 py-4 rounded-2xl border border-white/10 text-gray-400 font-semibold text-base text-center hover:border-white/20 transition-colors">
                 Cancel
               </Link>
               <button

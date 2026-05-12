@@ -9,6 +9,7 @@ datasource db {
 
 model Business {
   id        String   @id @default(cuid())
+  userId    String
   name      String
   slug      String   @unique
   type      String

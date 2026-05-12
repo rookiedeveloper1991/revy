@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { auth } from '@clerk/nextjs/server'
+import { redirect } from 'next/navigation'
 import { UserButton } from '@clerk/nextjs'
 import { prisma } from '@/lib/prisma'
 import { getBusinessLabel } from '@/lib/keywords'
@@ -6,8 +8,9 @@ import QRCodeImage from '@/components/QRCodeImage'
 import DeleteBusinessButton from '@/components/DeleteBusinessButton'
 import CopyLinkButton from '@/components/CopyLinkButton'
 
-async function getBusinesses() {
+async function getBusinesses(userId: string) {
   return prisma.business.findMany({
+    where: { userId },
     orderBy: { createdAt: 'desc' },
     include: {
       sessions: { select: { rating: true, postedAt: true } },
@@ -17,7 +20,10 @@ async function getBusinesses() {
 }
 
 export default async function Dashboard() {
-  const businesses = await getBusinesses()
+  const { userId } = auth()
+  if (!userId) redirect('/sign-in')
+
+  const businesses = await getBusinesses(userId)
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
 
   return (
@@ -93,6 +99,7 @@ export default async function Dashboard() {
         <div className="grid md:grid-cols-2 gap-6">
           {businesses.map(business => {
             const funnelUrl = `${appUrl}/r/${business.slug}`
+            const qrDownloadUrl = `/api/qr?url=${encodeURIComponent(funnelUrl)}`
             const sessions = business.sessions
             const scans = sessions.length
             const posted = sessions.filter(s => s.postedAt).length
@@ -167,6 +174,13 @@ export default async function Dashboard() {
                         Preview →
                       </a>
                     </div>
+                    <a
+                      href={qrDownloadUrl}
+                      download={`${business.slug}-qr.png`}
+                      className="mt-2 flex items-center justify-center gap-1.5 w-full text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 py-2 rounded-lg transition-colors"
+                    >
+                      ⬇ Download QR PNG
+                    </a>
                   </div>
                 </div>
               </div>
@@ -177,4 +191,3 @@ export default async function Dashboard() {
     </div>
   )
 }
-

@@ -36,7 +36,7 @@ export default function SetupPage() {
         body: JSON.stringify({ name: name.trim(), type, googleUrl: googleUrl.trim() }),
       })
       if (!res.ok) throw new Error('Failed to create')
-      router.push('/')
+      router.push('/dashboard')
       router.refresh()
     } catch {
       setError('Something went wrong. Please try again.')
@@ -48,7 +48,7 @@ export default function SetupPage() {
     <div className="min-h-screen bg-gray-950 text-white flex flex-col">
       {/* Navbar */}
       <nav className="border-b border-white/10 px-6 py-4 flex items-center gap-4">
-        <Link href="/" className="text-gray-400 hover:text-white transition-colors text-sm">
+        <Link href="/dashboard" className="text-gray-400 hover:text-white transition-colors text-sm">
           ← Back
         </Link>
         <div className="flex items-center gap-2">
