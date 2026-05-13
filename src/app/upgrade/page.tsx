@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { auth, clerkClient } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
 import { checkScanLimit } from '@/lib/plan'
 import UpgradeButton from './UpgradeButton'
 
@@ -10,6 +11,9 @@ export default async function UpgradePage() {
 
   const usage = await checkScanLimit(userId)
   if (usage.plan === 'pro') redirect('/dashboard')
+
+  const country = headers().get('x-vercel-ip-country') ?? 'IN'
+  const isIndia = country === 'IN'
 
   const clerkUser = await clerkClient.users.getUser(userId).catch(() => null)
   const userEmail = clerkUser?.emailAddresses?.[0]?.emailAddress
@@ -58,7 +62,7 @@ export default async function UpgradePage() {
               <span className="bg-violet-600 text-white text-xs font-bold px-4 py-1 rounded-full">Pro Plan</span>
             </div>
             <div className="flex items-end gap-2 mb-6">
-              <span className="text-5xl font-black text-white">₹999</span>
+              <span className="text-5xl font-black text-white">{isIndia ? '₹999' : '$19'}</span>
               <span className="text-gray-400 mb-1.5">/ month</span>
             </div>
             <ul className="space-y-3 mb-8">
@@ -78,11 +82,27 @@ export default async function UpgradePage() {
               ))}
             </ul>
 
-            <UpgradeButton userEmail={userEmail} userName={userName} />
-
-            <p className="text-center text-xs text-gray-500 mt-4">
-              Secured by Razorpay · UPI, Cards, Net Banking & Wallets accepted
-            </p>
+            {isIndia ? (
+              <>
+                <UpgradeButton userEmail={userEmail} userName={userName} />
+                <p className="text-center text-xs text-gray-500 mt-4">
+                  Secured by Razorpay · UPI, Cards, Net Banking & Wallets accepted
+                </p>
+              </>
+            ) : (
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+                <p className="text-sm font-semibold text-white mb-1">International payments launching soon</p>
+                <p className="text-xs text-gray-400 mb-4">
+                  We&apos;re setting up card payments for international users. Leave your email and we&apos;ll notify you the moment it&apos;s ready — and give you the first month free.
+                </p>
+                <a
+                  href="mailto:hello@getrevy.co?subject=Revy Pro - International Early Access&body=I'd like to upgrade to Revy Pro. Please notify me when international payments are available."
+                  className="block w-full py-3 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-xl text-sm transition-colors"
+                >
+                  Notify me when available →
+                </a>
+              </div>
+            )}
           </div>
 
           <p className="text-center text-xs text-gray-500">

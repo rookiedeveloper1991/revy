@@ -1,7 +1,12 @@
 import Link from 'next/link'
+import { headers } from 'next/headers'
 import DemoPhone from '@/components/DemoPhone'
 
 export default function LandingPage() {
+  const country = headers().get('x-vercel-ip-country') ?? 'IN'
+  const isIndia = country === 'IN'
+  const proPrice = isIndia ? '₹999' : '$19'
+
   return (
     <div className="min-h-screen bg-white text-zinc-900">
 
@@ -276,7 +281,7 @@ export default function LandingPage() {
               <p className="text-zinc-500 text-sm">For businesses serious about their reputation.</p>
             </div>
             <div className="mb-8">
-              <span className="font-display text-5xl font-black text-zinc-900">₹999</span>
+              <span className="font-display text-5xl font-black text-zinc-900">{proPrice}</span>
               <span className="text-zinc-400 text-sm ml-2">/ month</span>
             </div>
             <ul className="space-y-3 mb-8">
