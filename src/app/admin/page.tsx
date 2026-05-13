@@ -6,7 +6,7 @@ import AdminActions from './AdminActions'
 
 export const dynamic = 'force-dynamic'
 
-const ADMIN_ID = process.env.ADMIN_CLERK_ID ?? 'user_3Dd7j9AK3mbp0USryHeq4FzRD27'
+const ADMIN_ID = process.env.ADMIN_CLERK_ID ?? 'user_3DcojZDDKfbsIGg43hxlyOBYBQU'
 
 async function getAdminData() {
   const start = new Date()

@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 
-const ADMIN_ID = process.env.ADMIN_CLERK_ID ?? 'user_3Dd7j9AK3mbp0USryHeq4FzRD27'
+const ADMIN_ID = process.env.ADMIN_CLERK_ID ?? 'user_3DcojZDDKfbsIGg43hxlyOBYBQU'
 
 export async function POST(req: NextRequest) {
   const { userId } = auth()
