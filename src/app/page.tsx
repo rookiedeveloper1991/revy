@@ -276,7 +276,7 @@ export default function LandingPage() {
               <p className="text-zinc-500 text-sm">For businesses serious about their reputation.</p>
             </div>
             <div className="mb-8">
-              <span className="font-display text-5xl font-black text-zinc-900">$19</span>
+              <span className="font-display text-5xl font-black text-zinc-900">₹999</span>
               <span className="text-zinc-400 text-sm ml-2">/ month</span>
             </div>
             <ul className="space-y-3 mb-8">
