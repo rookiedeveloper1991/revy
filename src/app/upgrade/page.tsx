@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { checkScanLimit } from '@/lib/plan'
 import UpgradeButton from './UpgradeButton'
+import StripeButton from './StripeButton'
 
 export default async function UpgradePage() {
   const { userId } = auth()
@@ -90,18 +91,12 @@ export default async function UpgradePage() {
                 </p>
               </>
             ) : (
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
-                <p className="text-sm font-semibold text-white mb-1">International payments launching soon</p>
-                <p className="text-xs text-gray-400 mb-4">
-                  We&apos;re setting up card payments for international users. Leave your email and we&apos;ll notify you the moment it&apos;s ready — and give you the first month free.
+              <>
+                <StripeButton />
+                <p className="text-center text-xs text-gray-500 mt-4">
+                  Secured by Stripe · All major cards accepted
                 </p>
-                <a
-                  href="mailto:hello@getrevy.co?subject=Revy Pro - International Early Access&body=I'd like to upgrade to Revy Pro. Please notify me when international payments are available."
-                  className="block w-full py-3 bg-violet-600 hover:bg-violet-500 text-white font-semibold rounded-xl text-sm transition-colors"
-                >
-                  Notify me when available →
-                </a>
-              </div>
+              </>
             )}
           </div>
 
