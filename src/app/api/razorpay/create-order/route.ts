@@ -1,14 +1,20 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import Razorpay from 'razorpay'
 
 export const dynamic = 'force-dynamic'
 
-const PRO_PRICE_PAISE = 99900 // ₹999 in paise
+const PRICES = {
+  INR: 99900,  // ₹999 in paise
+  USD: 1900,   // $19 in cents
+}
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   const { userId } = auth()
   if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+
+  const { currency = 'INR' } = await req.json().catch(() => ({}))
+  const amount = PRICES[currency as keyof typeof PRICES] ?? PRICES.INR
 
   const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID!,
@@ -16,8 +22,8 @@ export async function POST() {
   })
 
   const order = await razorpay.orders.create({
-    amount: PRO_PRICE_PAISE,
-    currency: 'INR',
+    amount,
+    currency,
     notes: { clerkId: userId },
   })
 

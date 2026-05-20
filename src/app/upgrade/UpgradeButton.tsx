@@ -26,19 +26,31 @@ interface RazorpayInstance {
   open(): void
 }
 
-export default function UpgradeButton({ userEmail, userName }: { userEmail?: string; userName?: string }) {
+interface Props {
+  userEmail?: string
+  userName?: string
+  currency?: 'INR' | 'USD'
+}
+
+export default function UpgradeButton({ userEmail, userName, currency = 'INR' }: Props) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const router = useRouter()
+
+  const priceLabel = currency === 'INR' ? '₹999/month' : '$19/month'
 
   async function handleUpgrade() {
     setLoading(true)
     setError('')
 
     try {
-      const orderRes = await fetch('/api/razorpay/create-order', { method: 'POST' })
+      const orderRes = await fetch('/api/razorpay/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currency }),
+      })
       if (!orderRes.ok) throw new Error('Failed to create order')
-      const { orderId, amount, currency } = await orderRes.json()
+      const { orderId, amount, currency: orderCurrency } = await orderRes.json()
 
       await new Promise<void>((resolve, reject) => {
         const script = document.createElement('script')
@@ -51,7 +63,7 @@ export default function UpgradeButton({ userEmail, userName }: { userEmail?: str
       const rzp = new window.Razorpay({
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
         amount,
-        currency,
+        currency: orderCurrency,
         name: 'Revy',
         description: 'Pro Plan — 100 scans/month',
         order_id: orderId,
@@ -89,7 +101,7 @@ export default function UpgradeButton({ userEmail, userName }: { userEmail?: str
         disabled={loading}
         className="w-full py-4 bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white font-bold rounded-xl text-sm transition-colors"
       >
-        {loading ? 'Opening checkout…' : 'Upgrade to Pro — ₹999/month'}
+        {loading ? 'Opening checkout…' : `Upgrade to Pro — ${priceLabel}`}
       </button>
       {error && <p className="text-red-400 text-xs mt-3 text-center">{error}</p>}
     </div>

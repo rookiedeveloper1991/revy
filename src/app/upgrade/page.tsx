@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { checkScanLimit } from '@/lib/plan'
 import UpgradeButton from './UpgradeButton'
-import StripeButton from './StripeButton'
 
 export default async function UpgradePage() {
   const { userId } = auth()
@@ -83,21 +82,14 @@ export default async function UpgradePage() {
               ))}
             </ul>
 
-            {isIndia ? (
-              <>
-                <UpgradeButton userEmail={userEmail} userName={userName} />
-                <p className="text-center text-xs text-gray-500 mt-4">
-                  Secured by Razorpay · UPI, Cards, Net Banking & Wallets accepted
-                </p>
-              </>
-            ) : (
-              <>
-                <StripeButton />
-                <p className="text-center text-xs text-gray-500 mt-4">
-                  Secured by Stripe · All major cards accepted
-                </p>
-              </>
-            )}
+            <UpgradeButton
+              userEmail={userEmail}
+              userName={userName}
+              currency={isIndia ? 'INR' : 'USD'}
+            />
+            <p className="text-center text-xs text-gray-500 mt-4">
+              Secured by Razorpay · {isIndia ? 'UPI, Cards, Net Banking & Wallets accepted' : 'All major international cards accepted'}
+            </p>
           </div>
 
           <p className="text-center text-xs text-gray-500">
